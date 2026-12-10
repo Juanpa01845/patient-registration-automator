@@ -39,7 +39,7 @@ flowchart LR
     A[Gmail inbox] -->|only configured radiologists| B[Main.gs]
     B --> C[Parser.gs +<br>Dates.gs]
     C -->|clean patient rows| D[Sheets.gs]
-    D --> E[(Google Sheets<br>one tab per month)]
+    D --> E[(Monthly<br>Google Sheets)]
     B --> F[(Log sheet)]
     B -->|on error| G[Email alert]
 ```
