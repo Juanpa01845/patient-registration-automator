@@ -133,6 +133,7 @@ function writeRow_(sheet, row, layout, p) {
     if (col[field] === undefined) return;
     let v = p[field];
     if (v === undefined || v === null) v = '';
+          if (typeof v === 'string' && /^[=+@]/.test(v)) v = "'" + v;
     byColumn[col[field]] = v;
   });
   const cols = Object.keys(byColumn).map(Number).sort((a, b) => a - b);
