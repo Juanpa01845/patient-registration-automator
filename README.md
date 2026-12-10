@@ -37,9 +37,9 @@ Dr: Soto
 ```mermaid
 flowchart LR
     A[Gmail inbox] -->|only configured radiologists| B[Main.gs]
-    B --> C[Parser.gs + Dates.gs]
+    B --> C[Parser.gs +<br>Dates.gs]
     C -->|clean patient rows| D[Sheets.gs]
-    D --> E[(Google Sheets, one tab per month)]
+    D --> E[(Google Sheets<br>one tab per month)]
     B --> F[(Log sheet)]
     B -->|on error| G[Email alert]
 ```
