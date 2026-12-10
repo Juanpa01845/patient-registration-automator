@@ -17,10 +17,12 @@ A client wanted to automate a slow, repetitive task: copying the patient data fr
 - Leaves the extra unlabeled columns empty, because the professional fills them in by hand after the study (for example, extra details or prices).
 - Runs automatically every 10 minutes.
 
+**Impact:** the client no longer copies patient data by hand. That saves many minutes every day, which adds up to a large amount of time over the year, and removes typing errors.
+
 ## Example
 **Email received:**
 ```
-motibo: rx panoramica
+motivo: rx panoramica
 fecha naciemiento: 3-5.90
 pasiente: jose luis vera
 Documeto: 79.000.123
@@ -29,7 +31,18 @@ Dr: Soto
 **Row written:**
 | Fecha | Tipo doc. | Documento | Nombre | Edad | Fecha nac. | Estudio | Doctor |
 |---|---|---|---|---|---|---|---|
-| 09/12/2026 | CC | 79000123 | JOSE LUIS VERA | 36 años | 03/05/1990 | RX PANORAMICA | SOTO |
+| 09/12/2026 | CC | 79000123 | JOSE LUIS VERA | 36 años | 03/05/1990 | rx panoramica | SOTO |
+
+## How it works
+```mermaid
+flowchart LR
+    A[Gmail inbox] -->|only configured radiologists| B[Main.gs]
+    B --> C[Parser.gs + Dates.gs]
+    C -->|clean patient rows| D[Sheets.gs]
+    D --> E[(Google Sheets, one tab per month)]
+    B --> F[(Log sheet)]
+    B -->|on error| G[Email alert]
+```
 
 ## Tech
 Google Apps Script (JavaScript), Gmail, Google Sheets.
@@ -62,6 +75,8 @@ Automatización en Google Apps Script que lee los correos de los radiólogos en 
 **El problema:** un cliente quería automatizar una tarea lenta y repetitiva: pasar a mano a una hoja de cálculo los datos de cada paciente que llegaban por correo. Al construirlo apareció el verdadero reto: cada correo venía en un formato distinto, con campos desordenados, errores de ortografía, fechas en varios formatos, datos faltantes y correos repetidos. El programa tenía que entenderlos todos y dejar filas limpias y consistentes.
 
 **Qué hace:** lee solo los correos de los radiólogos configurados, extrae y corrige los datos, calcula la edad, deduce si es CC o TI, evita duplicados, marca los casos dudosos y escribe cada paciente en la hoja del mes correspondiente, cada 10 minutos. Las columnas sin título se dejan vacías a propósito, porque el profesional las llena después con información adicional.
+
+**Impacto:** el cliente ya no copia a mano los datos de los pacientes. Eso le ahorra muchos minutos cada día, que suman una gran cantidad de tiempo a lo largo del año, y elimina los errores de digitación.
 
 **Instalación:**
 1. Haz una copia de la [plantilla](https://docs.google.com/spreadsheets/d/1vbgfljtH6HguSnMPTNOPWcUHnY-0ODjp9SztdzdsBA0/copy).
